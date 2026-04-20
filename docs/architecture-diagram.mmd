@@ -1,0 +1,58 @@
+flowchart LR
+  subgraph Sources[Event Sources]
+    IoT[IoT Sensors]
+    App[App Events]
+    Web[Web Logs]
+  end
+
+  subgraph Kafka[Streaming Platform: Kafka]
+    T1[iot_sensor_events]
+    T2[app_events]
+    T3[web_logs]
+  end
+
+  subgraph Processing[Stream Processing]
+    Consumer[Python Consumer\nSpark/Flink-ready]
+    Silver[Silver Transform\nClean + Normalize]
+    Gold[Gold Builder\nBI/ML Aggregates]
+  end
+
+  subgraph Lake[Medallion Data Lake]
+    Bronze[(Bronze Parquet\nRaw partitioned events\nyear/month/day)]
+    SilverLake[(Silver Parquet\nClean typed tables)]
+    GoldLake[(Gold Parquet\nAnalytics-ready tables)]
+  end
+
+  subgraph Consumption[Consumption]
+    BI[BI Dashboards\nPower BI / Tableau]
+    ML[ML / Feature Tables\nNotebooks / Models]
+  end
+
+  IoT --> T1
+  App --> T2
+  Web --> T3
+
+  T1 --> Consumer
+  T2 --> Consumer
+  T3 --> Consumer
+
+  Consumer --> Bronze
+  Bronze --> Silver
+  Silver --> SilverLake
+  SilverLake --> Gold
+  Gold --> GoldLake
+
+  GoldLake --> BI
+  GoldLake --> ML
+
+  classDef source fill:#e0f2fe,stroke:#0369a1,color:#0f172a;
+  classDef kafka fill:#fef3c7,stroke:#b45309,color:#0f172a;
+  classDef process fill:#ede9fe,stroke:#6d28d9,color:#0f172a;
+  classDef lake fill:#dcfce7,stroke:#15803d,color:#0f172a;
+  classDef consume fill:#fee2e2,stroke:#b91c1c,color:#0f172a;
+
+  class IoT,App,Web source;
+  class T1,T2,T3 kafka;
+  class Consumer,Silver,Gold process;
+  class Bronze,SilverLake,GoldLake lake;
+  class BI,ML consume;

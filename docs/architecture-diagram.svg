@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+  <style>
+    .title { font: 700 28px Arial, sans-serif; fill: #0f172a; }
+    .label { font: 600 18px Arial, sans-serif; fill: #0f172a; }
+    .text { font: 14px Arial, sans-serif; fill: #0f172a; }
+    .small { font: 13px Arial, sans-serif; fill: #334155; }
+    .box { rx: 18; ry: 18; stroke-width: 2; }
+    .arrow { stroke: #475569; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <text x="700" y="45" text-anchor="middle" class="title">Streaming Data Platform Demo</text>
+
+  <rect x="40" y="95" width="240" height="220" class="box" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="160" y="125" text-anchor="middle" class="label">Event Sources</text>
+  <rect x="75" y="150" width="170" height="42" class="box" fill="#ffffff" stroke="#0369a1"/>
+  <text x="160" y="177" text-anchor="middle" class="text">IoT Sensors</text>
+  <rect x="75" y="205" width="170" height="42" class="box" fill="#ffffff" stroke="#0369a1"/>
+  <text x="160" y="232" text-anchor="middle" class="text">App Events</text>
+  <rect x="75" y="260" width="170" height="42" class="box" fill="#ffffff" stroke="#0369a1"/>
+  <text x="160" y="287" text-anchor="middle" class="text">Web Logs</text>
+
+  <rect x="330" y="95" width="270" height="220" class="box" fill="#fef3c7" stroke="#b45309"/>
+  <text x="465" y="125" text-anchor="middle" class="label">Streaming Platform</text>
+  <text x="465" y="147" text-anchor="middle" class="small">Kafka Topics / Buffer Layer</text>
+  <rect x="375" y="160" width="180" height="42" class="box" fill="#ffffff" stroke="#b45309"/>
+  <text x="465" y="187" text-anchor="middle" class="text">iot_sensor_events</text>
+  <rect x="375" y="215" width="180" height="42" class="box" fill="#ffffff" stroke="#b45309"/>
+  <text x="465" y="242" text-anchor="middle" class="text">app_events</text>
+  <rect x="375" y="270" width="180" height="42" class="box" fill="#ffffff" stroke="#b45309"/>
+  <text x="465" y="297" text-anchor="middle" class="text">web_logs</text>
+
+  <rect x="650" y="95" width="300" height="220" class="box" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="800" y="125" text-anchor="middle" class="label">Processing Layer</text>
+  <rect x="695" y="155" width="210" height="50" class="box" fill="#ffffff" stroke="#6d28d9"/>
+  <text x="800" y="180" text-anchor="middle" class="text">Python Consumer</text>
+  <text x="800" y="197" text-anchor="middle" class="small">Spark/Flink-ready</text>
+  <rect x="695" y="225" width="210" height="40" class="box" fill="#ffffff" stroke="#6d28d9"/>
+  <text x="800" y="250" text-anchor="middle" class="text">Silver Transform</text>
+  <rect x="695" y="280" width="210" height="40" class="box" fill="#ffffff" stroke="#6d28d9"/>
+  <text x="800" y="305" text-anchor="middle" class="text">Gold Builder</text>
+
+  <rect x="980" y="75" width="350" height="300" class="box" fill="#dcfce7" stroke="#15803d"/>
+  <text x="1155" y="105" text-anchor="middle" class="label">Medallion Data Lake</text>
+  <rect x="1035" y="135" width="240" height="62" class="box" fill="#ffffff" stroke="#15803d"/>
+  <text x="1155" y="160" text-anchor="middle" class="text">Bronze Parquet</text>
+  <text x="1155" y="180" text-anchor="middle" class="small">Raw landed events / year-month-day</text>
+  <rect x="1035" y="215" width="240" height="52" class="box" fill="#ffffff" stroke="#15803d"/>
+  <text x="1155" y="245" text-anchor="middle" class="text">Silver Parquet</text>
+  <rect x="1035" y="285" width="240" height="52" class="box" fill="#ffffff" stroke="#15803d"/>
+  <text x="1155" y="315" text-anchor="middle" class="text">Gold Parquet</text>
+
+  <rect x="1030" y="470" width="300" height="170" class="box" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="1180" y="500" text-anchor="middle" class="label">Consumption Layer</text>
+  <rect x="1070" y="535" width="220" height="40" class="box" fill="#ffffff" stroke="#b91c1c"/>
+  <text x="1180" y="560" text-anchor="middle" class="text">BI Dashboards</text>
+  <rect x="1070" y="590" width="220" height="40" class="box" fill="#ffffff" stroke="#b91c1c"/>
+  <text x="1180" y="615" text-anchor="middle" class="text">ML / Feature Tables</text>
+
+  <line x1="245" y1="172" x2="375" y2="181" class="arrow"/>
+  <line x1="245" y1="227" x2="375" y2="237" class="arrow"/>
+  <line x1="245" y1="282" x2="375" y2="292" class="arrow"/>
+
+  <line x1="555" y1="182" x2="695" y2="182" class="arrow"/>
+  <line x1="555" y1="237" x2="695" y2="182" class="arrow"/>
+  <line x1="555" y1="292" x2="695" y2="182" class="arrow"/>
+
+  <line x1="905" y1="180" x2="1035" y2="166" class="arrow"/>
+  <line x1="1155" y1="197" x2="1155" y2="215" class="arrow"/>
+  <line x1="1155" y1="267" x2="1155" y2="285" class="arrow"/>
+  <line x1="1155" y1="337" x2="1155" y2="470" class="arrow"/>
+
+  <text x="120" y="700" class="label">Runtime Flow</text>
+  <text x="120" y="735" class="text">Producers → Kafka Topics → Consumer / Processor → Bronze → Silver → Gold → BI / ML</text>
+  <text x="120" y="770" class="small">Current implementation uses Python for processing, but the architecture maps directly to Spark Structured Streaming, Flink, Kinesis, S3, and ADLS.</text>
+</svg>
